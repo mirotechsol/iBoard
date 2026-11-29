@@ -1,0 +1,65 @@
+name: Build iBoard (Windows)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - name: Checkout iBoard
+        uses: actions/checkout@v4
+
+      - name: Checkout OpenBoard-ThirdParty (prebuilt Windows libs)
+        shell: pwsh
+        run: git clone --depth 1 https://github.com/OpenBoard-org/OpenBoard-ThirdParty.git "${{ github.workspace }}\..\OpenBoard-ThirdParty"
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win64_msvc2022_64'
+          modules: 'qtwebengine qtmultimedia qtpositioning qtwebchannel qt5compat qtactiveqt qtimageformats'
+          cache: true
+
+      - name: MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: qmake
+        shell: cmd
+        run: |
+          qmake OpenBoard.pro
+          lrelease OpenBoard.pro
+
+      - name: Build (nmake release-install)
+        shell: cmd
+        run: nmake release-install
+
+      - name: Package product folder
+        shell: pwsh
+        run: |
+          $p = "build\win32\release\product"
+          if (!(Test-Path "$p\OpenBoard.exe")) { throw "OpenBoard.exe was not built" }
+          windeployqt --release --no-translations --compiler-runtime "$p\OpenBoard.exe"
+          $tp = "${{ github.workspace }}\..\OpenBoard-ThirdParty"
+          Copy-Item "$tp\poppler\bin\*.dll" $p -Force
+          Copy-Item "$tp\openssl\openssl-3.0.15-win64\bin\*.dll" $p -Force
+          New-Item -ItemType Directory -Force "$p\customizations","$p\startupHints","$p\i18n" | Out-Null
+          Copy-Item -Recurse -Force resources\customizations\* "$p\customizations\"
+          Copy-Item -Recurse -Force resources\startupHints\* "$p\startupHints\"
+          Copy-Item -Force "$env:QT_ROOT_DIR\translations\qt_*.qm" "$p\i18n\" -ErrorAction SilentlyContinue
+          Get-ChildItem $p | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Upload iBoard product
+        uses: actions/upload-artifact@v4
+        with:
+          name: iBoard-product-win64
+          path: build/win32/release/product
+          retention-days: 30
