@@ -123,11 +123,13 @@ win32 {
    DEPENDPATH += $$THIRD_PARTY_PATH/quazip/
    INCLUDEPATH += $$THIRD_PARTY_PATH/quazip/
    include($$THIRD_PARTY_PATH/quazip/quazip.pri)
+   LIBS += -L$$THIRD_PARTY_PATH/zlib/1.2.11/lib -lzlibstatic   # iBoard: zlib for static QuaZIP
 
    RC_FILE = resources/win/OpenBoard.rc
    CONFIG += axcontainer
    exists(console):CONFIG += console
    QMAKE_CXXFLAGS += /MP
+   QMAKE_CXXFLAGS += /utf-8
    CONFIG( debug, debug|release ) {
       QMAKE_CXXFLAGS += /MDd
    } else {

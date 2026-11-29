@@ -35,6 +35,7 @@
 #include "board/UBBoardController.h"
 #include "document/UBDocumentController.h"
 #include "UBFeaturesController.h"
+#include "core/UBLicense.h"
 #include "core/UBSettings.h"
 #include "tools/UBToolsManager.h"
 #include "frameworks/UBFileSystemUtils.h"
@@ -85,6 +86,10 @@ void UBFeaturesComputingThread::scanFS(const QUrl & currentPath, const QString &
         QImage icon = UBFeaturesController::getIcon(fullFileName, featureType);
 
         if ( fullFileName.contains(".thumbnail."))
+            continue;
+
+        // iBoard: Mirotech content is locked in basic mode (expired demo/licence)
+        if (!UBLicense::proContentAllowed() && QFileInfo::exists(fullFileName + "/iboard.pro"))
             continue;
 
         UBFeature testFeature(currVirtualPath + "/" + fileName, icon, fileName, QUrl::fromLocalFile(fullFileName), featureType);

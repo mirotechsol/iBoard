@@ -32,6 +32,25 @@ jobs:
         with:
           arch: x64
 
+      - name: Build QuaZIP (static, from OpenBoard-ThirdParty)
+        shell: cmd
+        run: |
+          cd /d "${{ github.workspace }}\..\OpenBoard-ThirdParty\quazip"
+          qmake quazip.pro
+          nmake release
+
+      - name: Licence key (from repository secret)
+        shell: pwsh
+        env:
+          IBOARD_KEY: ${{ secrets.IBOARD_LICENSE_KEY }}
+        run: |
+          if ($env:IBOARD_KEY) {
+            "#define IBOARD_LICENSE_KEY `"$($env:IBOARD_KEY)`"" | Out-File -Encoding ascii src\core\UBLicenseKey.h
+            Write-Host "Licence key injected"
+          } else {
+            Write-Warning "IBOARD_LICENSE_KEY secret is missing - building with the development key"
+          }
+
       - name: qmake
         shell: cmd
         run: |

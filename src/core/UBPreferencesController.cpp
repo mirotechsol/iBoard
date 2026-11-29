@@ -28,6 +28,9 @@
 
 
 #include "UBPreferencesController.h"
+#include <QTabWidget>
+#include <QTextEdit>
+#include <QPlainTextEdit>
 
 #include "UBSettings.h"
 #include "UBApplication.h"
@@ -153,6 +156,44 @@ void UBPreferencesController::wire()
     // main tab
     mPreferencesUI->mainTabWidget->setCurrentWidget(mPreferencesUI->displayTab);
     mPreferencesUI->versionLabel->setText(tr("version: ") + UBApplication::applicationVersion());
+
+    // ---- iBoard: simplified preferences (Network/Credits removed, licences merged into About) ----
+    {
+        QTabWidget* tw = mPreferencesUI->mainTabWidget;
+
+        // keep all third-party licence texts visible inside the About tab (required by the GPL)
+        QString licences;
+        foreach (QPlainTextEdit* e, mPreferencesUI->thirdPartyLicence->findChildren<QPlainTextEdit*>())
+            licences += "<hr><pre style='font-size:8pt; white-space:pre-wrap;'>" + e->toPlainText().toHtmlEscaped() + "</pre>";
+        foreach (QTextEdit* e, mPreferencesUI->thirdPartyLicence->findChildren<QTextEdit*>())
+            licences += "<hr><pre style='font-size:8pt; white-space:pre-wrap;'>" + e->toPlainText().toHtmlEscaped() + "</pre>";
+
+        QString orig = mPreferencesUI->copyrightTextBrowser->toHtml();
+        int b = orig.indexOf("<body");
+        if (b >= 0) b = orig.indexOf('>', b) + 1;
+        int e = orig.lastIndexOf("</body>");
+        QString origBody = (b > 0 && e > b) ? orig.mid(b, e - b) : orig;
+
+        QString head = QString::fromUtf8(
+            "<div align='center' dir='rtl'>"
+            "<img src=':/images/iboard-about.png'><br>"
+            "<span style='font-size:20pt; font-weight:bold;'>iBoard</span><br>"
+            "<span style='font-size:12pt;'>הלוח החכם בעברית – מירוטק פתרונות</span><br>"
+            "<span style='font-size:11pt;'>055-972-2233 · mirotechsol@gmail.com · "
+            "<a href='https://mirotech.tech/iboard'>mirotech.tech/iboard</a></span>"
+            "</div><hr>"
+            "<p style='font-size:9pt;'>iBoard is a customized, Hebrew-localized version of OpenBoard by Mirotech Solutions. "
+            "Source code: <a href='https://github.com/mirotechsol/iboard'>github.com/mirotechsol/iboard</a></p>");
+
+        mPreferencesUI->copyrightTextBrowser->setHtml("<html><body>" + head + origBody + licences + "</body></html>");
+
+        tw->removeTab(tw->indexOf(mPreferencesUI->networkTab));
+        tw->removeTab(tw->indexOf(mPreferencesUI->creditsTab));
+        tw->removeTab(tw->indexOf(mPreferencesUI->thirdPartyLicence));
+        tw->setTabText(tw->indexOf(mPreferencesUI->aboutTab), QString::fromUtf8("אודות iBoard"));
+
+        mPreferencesUI->softwareUpdateGroupBox->hide();
+    }
 
     connect(mPreferencesUI->closeButton, SIGNAL(released()), this, SLOT(close()));
     connect(mPreferencesUI->defaultSettingsButton, SIGNAL(released()), this, SLOT(defaultSettings()));

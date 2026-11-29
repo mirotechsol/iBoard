@@ -30,6 +30,7 @@
 #include <QDomDocument>
 #include <QWebChannel>
 #include <QWidget>
+#include <QTimer>
 
 #include "UBFeaturesWidget.h"
 #include "frameworks/UBFileSystemUtils.h"
@@ -108,6 +109,26 @@ UBFeaturesWidget::UBFeaturesWidget(QWidget *parent, const char *name)
     connect(controller, SIGNAL(featureAddedFromThread()), centralWidget, SIGNAL(increaseStatusBarValue()));
     connect(controller, SIGNAL(scanCategory(QString)), centralWidget, SIGNAL(scanCategory(QString)));
     connect(controller, SIGNAL(scanPath(QString)), centralWidget, SIGNAL(scanPath(QString)));
+
+    // iBoard: open the library on the Applications folder
+    connect(controller, SIGNAL(scanFinished()), this, SLOT(openApplicationsFolder()));
+    QTimer::singleShot(0, this, SLOT(openApplicationsFolder()));
+}
+
+void UBFeaturesWidget::openApplicationsFolder()
+{
+    static bool done = false;
+    if (done)
+        return;
+    done = true;
+
+    const UBFeature& apps = controller->getApplicationsElement();
+    controller->setCurrentElement(apps);
+    controller->siftElements(apps.getFullVirtualPath());
+    centralWidget->switchTo(UBFeaturesCentralWidget::MainList);
+    mActionBar->setCurrentState(IN_FOLDER);
+    mActionBar->updateButtons(apps);
+    mActionBar->cleanText();
 }
 
 UBFeaturesWidget::~UBFeaturesWidget()

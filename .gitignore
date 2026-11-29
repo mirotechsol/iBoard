@@ -83,3 +83,6 @@ plugins/cffadaptor/objects
 .directory
 .DS_Store
 Doxyfile
+
+# iBoard licence key (generated in CI from a secret)
+src/core/UBLicenseKey.h

@@ -178,6 +178,7 @@ public:
     void addItemAsBackground(const UBFeature &item);
     void addUserWidgetToLibrary(const QString &url, const QString &name);
     const UBFeature& getCurrentElement()const {return currentElement;}
+    const UBFeature& getApplicationsElement()const {return applicationsElement;} // iBoard
     void setCurrentElement( const UBFeature &elem ) {currentElement = elem;}
     const UBFeature & getTrashElement () const { return trashElement; }
 

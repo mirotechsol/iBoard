@@ -9,9 +9,9 @@ QWidget#UBFeaturesNavigatorWidget,
 QWidget#PathList,
 QWidget#UBFeaturesCentralWidget
 {
-	background: #EEEEEE;
+	background: #eef7fe;
 	border-radius: 10px;
-	border: 2px solid #999999;
+	border: 2px solid #8fc3e8;
 }
 
 QTextEdit,
@@ -26,21 +26,21 @@ QComboBox#DockPaletteWidgetComboBox QAbstractItemView
 QWidget#mAdditionalDataContainer
 {
 	border-radius: 10px;
-	border: 2px solid #999999;
+	border: 2px solid #8fc3e8;
 }
 
 QWidget#UBMediaVideoContainer
 {
 	background: #000000;
 	border-radius: 10px;
-	border: 2px solid #999999;
+	border: 2px solid #8fc3e8;
 }
 
 QWidget#UBLibWebView
 {
-	background: #EEEEEE;
+	background: #eef7fe;
 	border-radius : 10px;
-	border: 2px solid #999999;
+	border: 2px solid #8fc3e8;
 }
 
 QListView
@@ -60,7 +60,7 @@ QWebView#SearchEngineView
 
 QColorDialog
 {
-	background: #EEEEEE;
+	background: #eef7fe;
 }
 
 QLabel#DockPaletteWidgetTitle
@@ -74,7 +74,7 @@ QLineEdit#UBTGLineEdit,
 QLabel#UBTGMediaDropMeLabel
 {
 	background: white;
-	border: 1 solid #999999;
+	border: 1 solid #8fc3e8;
 	border-radius : 10px;
 	padding: 2px;
 }
@@ -97,8 +97,8 @@ QComboBox#DockPaletteWidgetComboBox:drop-down
 QComboBox#DockPaletteWidgetComboBox::down-arrow
 {
 	image:url(:/images/down_arrow.png);
-	background:#BBBBBB;
-	border: 2px solid #999999;
+	background:#bde0f7;
+	border: 2px solid #8fc3e8;
 	height:16px;
 	width:16px;
 	padding: 0px 0px 0px 0px;
@@ -108,7 +108,7 @@ QComboBox#DockPaletteWidgetComboBox::down-arrow
 
 QPushButton#DockPaletteWidgetButton
 {
-	background-color : #DDDDDD;
+	background-color : #e4f2fd;
 	color : #555555;
 	border-radius : 6px;
 	padding : 5px;
@@ -119,13 +119,13 @@ QPushButton#DockPaletteWidgetButton
 QTextEdit#TeacherStudentBox
 {
 	background: white;
-	border: 2px solid #999999;
+	border: 2px solid #8fc3e8;
 	border-radius: 10px;
 }
 
 QPushButton#DockPaletteWidgetButton::checked
 {
-	background-color: #BBBBBB;
+	background-color: #bde0f7;
 }
 
 QScrollBar::vertical
@@ -136,9 +136,9 @@ QScrollBar::vertical
 
 QScrollBar::handle:vertical
 {
-	border: 2px solid #999999;
+	border: 2px solid #8fc3e8;
 	border-radius:6px;
-	background:#BBBBBB;
+	background:#bde0f7;
 	min-height:40px;
 }
 
@@ -146,8 +146,8 @@ QScrollBar::add-line:vertical
 {
 	image:url(:/images/down_arrow.png);
 	height:16px;
-	background:#BBBBBB;
-	border:2px solid #999999;
+	background:#bde0f7;
+	border:2px solid #8fc3e8;
 	border-radius:6px;
 	margin: 1px 1px 4px 1px;
 	subcontrol-position:bottom;
@@ -158,8 +158,8 @@ QScrollBar::sub-line:vertical
 {
 	image:url(:/images/up_arrow.png);
 	height:16px;
-	background:#BBBBBB;
-	border:2px solid #999999;
+	background:#bde0f7;
+	border:2px solid #8fc3e8;
 	border-radius:6px;
 	margin: 2px 1px 1px 1px;
 	subcontrol-position:top;
@@ -179,9 +179,9 @@ QScrollBar::horizontal
 
 QScrollBar::handle:horizontal
 {
-	border: 2px solid #999999;
+	border: 2px solid #8fc3e8;
 	border-radius:6px;
-	background:#BBBBBB;
+	background:#bde0f7;
 	min-width:40px;
 }
 
@@ -189,8 +189,8 @@ QScrollBar::add-line:horizontal
 {
 	image:url(:/images/right_arrow.png);
 	width:16px;
-	background:#BBBBBB;
-	border:2px solid #999999;
+	background:#bde0f7;
+	border:2px solid #8fc3e8;
 	border-radius:6px;
 	margin: 1px 1px 1px 4px;
 	subcontrol-position:right;
@@ -201,8 +201,8 @@ QScrollBar::sub-line:horizontal
 {
 	image:url(:/images/left_arrow.png);
 	width:16px;
-	background:#BBBBBB;
-	border:2px solid #999999;
+	background:#bde0f7;
+	border:2px solid #8fc3e8;
 	border-radius:6px;
 	margin: 1px 2px 1px 1px;
 	subcontrol-position:left;
@@ -216,7 +216,7 @@ QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal
 
 QSlider::handle::horizontal
 {
-	background-color:#EEEEEE;
+	background-color:#eef7fe;
 	margin-top:-5px;
 	margin-bottom:-5px;
 	height:20px;
@@ -227,7 +227,7 @@ QSlider::handle::horizontal
 
 QSlider::groove::horizontal
 {
-	background-color:#999999;
+	background-color:#8fc3e8;
 	height:10px;
 	border-radius:5px;
 	border:1px solid #555555;
@@ -283,7 +283,7 @@ QFrame#UBTGSeparator
 
 UBTGAdaptableText {
    background-color: white; 
-   border:1 solid #999999; 
+   border:1 solid #8fc3e8; 
    border-radius : 10px; 
    padding: 2px;
 }

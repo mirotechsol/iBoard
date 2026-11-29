@@ -112,6 +112,7 @@ signals:
 private slots:
     void onPreviewLoaded(int id, bool pSuccess, QUrl sourceUrl, QUrl originalUrl, QString pContentTypeHeader, QByteArray pData, QPointF pPos, QSize pSize, bool isBackground);
     void currentSelected( const QModelIndex & );
+    void openApplicationsFolder(); // iBoard: library opens on Applications
     void searchStarted( const QString & );
     void createNewFolder();
     void deleteElements( const UBFeaturesMimeData * );

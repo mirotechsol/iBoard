@@ -60,6 +60,8 @@
 #include "gui/UBResources.h"
 #include "gui/UBThumbnail.h"
 #include "gui/UBStartupHintsPalette.h"
+#include "core/UBLicense.h"
+#include <QTimer>
 
 #include "ui_mainWindow.h"
 
@@ -308,6 +310,7 @@ void UBApplication::setupTranslators(QStringList args)
 
 int UBApplication::exec(const QString& pFileToImport)
 {
+    UBLicense::instance(); // iBoard: evaluate licence before the library is scanned
     QPixmapCache::setCacheLimit(1024 * 100);
 
     displayManager = new UBDisplayManager(staticMemoryCleaner);
@@ -415,6 +418,8 @@ int UBApplication::exec(const QString& pFileToImport)
         applicationController->showDocument();
     else
         applicationController->showBoard();
+
+    QTimer::singleShot(2500, mainWindow, [](){ UBLicense::instance()->startupCheck(UBApplication::mainWindow); }); // iBoard
 
     if(UBSettings::settings()->appStartupHintsEnabled->get().toBool())
     {
@@ -590,13 +595,10 @@ void UBApplication::decorateActionMenu(QAction* action)
             menu->addAction(mainWindow->actionHintsAndTips);
             menu->addSeparator();
             menu->addAction(mainWindow->actionPreferences);
+            menu->addAction(QString::fromUtf8("רישיון iBoard..."), mainWindow, [](){ UBLicense::instance()->showDialog(UBApplication::mainWindow); }); // iBoard
             menu->addAction(mainWindow->actionMultiScreen);
-            if (!UBSettings::settings()->appHideCheckForSoftwareUpdate->get().toBool())
-                menu->addAction(mainWindow->actionCheckUpdate);
+            // iBoard: no software-update entry and no podcast entry in the menu
             menu->addSeparator();
-
-            menu->addAction(mainWindow->actionPodcast);
-            mainWindow->actionPodcast->setText(tr("Podcast"));
 
             menu->addSeparator();
             menu->addAction(mainWindow->actionQuit);

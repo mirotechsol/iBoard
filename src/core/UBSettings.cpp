@@ -97,7 +97,7 @@ QColor UBSettings::penCirclePenColorLightBackground = QColor(0, 0, 0, 127);
 QColor UBSettings::documentSizeMarkColorDarkBackground = QColor(44, 44, 44, 200);
 QColor UBSettings::documentSizeMarkColorLightBackground = QColor(241, 241, 241);
 
-QColor UBSettings::paletteColor = QColor(127, 127, 127, 127);
+QColor UBSettings::paletteColor = QColor(125, 197, 245, 127); // iBoard: soft sky blue
 QColor UBSettings::opaquePaletteColor = QColor(66, 66, 66, 200);
 
 QColor UBSettings::documentViewLightColor = QColor(241, 241, 241);
