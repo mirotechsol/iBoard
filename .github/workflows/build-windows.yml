@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-2022
@@ -70,11 +73,39 @@ jobs:
           $tp = "${{ github.workspace }}\..\OpenBoard-ThirdParty"
           Copy-Item "$tp\poppler\bin\*.dll" $p -Force
           Copy-Item "$tp\openssl\openssl-3.0.15-win64\bin\*.dll" $p -Force
+          Copy-Item "$tp\zlib\1.2.11\bin\zlib.dll" $p -Force
+          Remove-Item "$p\OpenBoard.exp","$p\OpenBoard.lib" -ErrorAction SilentlyContinue
           New-Item -ItemType Directory -Force "$p\customizations","$p\startupHints","$p\i18n" | Out-Null
           Copy-Item -Recurse -Force resources\customizations\* "$p\customizations\"
           Copy-Item -Recurse -Force resources\startupHints\* "$p\startupHints\"
           Copy-Item -Force "$env:QT_ROOT_DIR\translations\qt_*.qm" "$p\i18n\" -ErrorAction SilentlyContinue
           Get-ChildItem $p | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Check DLL dependencies
+        shell: pwsh
+        run: |
+          $p = "build\win32\release\product"
+          $deps = dumpbin /dependents "$p\OpenBoard.exe" | Where-Object { $_ -match '^\s+\S+\.dll\s*$' } | ForEach-Object { $_.Trim() }
+          $missing = @()
+          foreach ($d in $deps) {
+            if (!(Test-Path "$p\$d") -and !(Test-Path "$env:WINDIR\System32\$d")) { $missing += $d }
+          }
+          if ($missing) { Write-Warning ("Missing DLLs: " + ($missing -join ", ")) } else { Write-Host "All direct DLL dependencies present" }
+
+      - name: Zip app
+        shell: pwsh
+        run: Compress-Archive -Path "build\win32\release\product\*" -DestinationPath "iBoard-app-win64.zip" -CompressionLevel Optimal
+
+      - name: Publish rolling release (app-latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-latest
+          name: iBoard app (latest build)
+          body: |
+            Latest automatic Windows build of iBoard (commit ${{ github.sha }}).
+            Used by the Mirotech installer builder (build.bat). Source: this repository (GPLv3).
+          prerelease: true
+          files: iBoard-app-win64.zip
 
       - name: Upload iBoard product
         uses: actions/upload-artifact@v4

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>יישומונים</title>
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+    <meta name="viewport" content="width=device-width" />
+</head>
+<body>
+	<header>
+		<h1 class="title">יישומונים</h1>
+	</header>
+	<main>
+
+		<p>ל-iBoard יש כמה יישומונים וכלים מובנים. נכנסים אליהם בלחיצה על <span class="icon"><img src="../../assets/common/ApplicationsCategory.png" alt=""></span> בספרייה.</p>
+		<h3>יישומונים מובנים</h3>
+		<p>יש כלי גאומטריה, מחשבון, מפות, מחולל קודי QR ועוד. שלבו ביניהם לשיעורים מעניינים!</p>
+		<div class="image"><img src="../../assets/hint10/application-gif1.gif" alt=""></div>
+		<h3>יצירת יישומונים</h3>
+		<p>כמו שהוסבר במצב אינטרנט, אפשר ליצור יישומונים מאתרים בעזרת הדפדפן הפנימי, או בהדבקת כתובת אתר על הלוח.</p>
+		<p>כך אפשר לשלב בשיעור כלים חזקים מהאינטרנט ישירות על הלוח. הנה כמה דוגמאות (גררו אותן ללוח כדי לנסות):</p>
+		<ul>
+			<li><a class="non-clickable" href="https://scratch.mit.edu/">Scratch</a></li>
+			<li><a class="non-clickable" href="https://phet.colorado.edu">PhET simulations</a></li>
+			<li><a class="non-clickable" href="https://earth.google.com/web">Google Earth</a></li>
+			<li><a class="non-clickable" href="https://flockmod.com">Flockmod</a></li>
+			<li><a class="non-clickable" href="https://www.duolingo.com/">Duolingo</a></li>
+		</ul>
+		<p>...ועוד הרבה!</p>
+		<span class="tip"><span class="icon"><img src="../../assets/common/tip.png" alt=""></span>צריכים מחשבון חזק יותר? אפשר ליצור יישומון בעצמכם. פשוט גררו את הקישור הזה ללוח: <a class="non-clickable" href="https://ti89-simulator.com/">https://ti89-simulator.com/</a></span>
+	</main>
+	<footer>
+	<script>
+		document.querySelectorAll('.non-clickable').forEach(e => e.addEventListener('click', e => {
+			e.stopPropagation();
+			e.preventDefault();
+		}));
+	</script>
+	</footer>
+</body>
+</html>
