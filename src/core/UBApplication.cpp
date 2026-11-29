@@ -61,6 +61,7 @@
 #include "gui/UBThumbnail.h"
 #include "gui/UBStartupHintsPalette.h"
 #include "core/UBLicense.h"
+#include <QSettings>
 #include <QTimer>
 
 #include "ui_mainWindow.h"
@@ -220,6 +221,11 @@ void UBApplication::setupTranslators(QStringList args)
     QString forcedLanguage("");
     if(args.contains("-lang"))
         forcedLanguage=args.at(args.indexOf("-lang") + 1);
+    else {
+        // iBoard: language chosen in Preferences (Hebrew by default)
+        QSettings iboardSettings("Mirotech", "iBoard");
+        forcedLanguage = iboardSettings.value("lang", "he").toString();
+    }
 // TODO claudio: this has been commented because some of the translation seem to be loaded at this time
 //               especially tools name. This is a workaround and we have to be able to load settings without
 //               impacting the translations

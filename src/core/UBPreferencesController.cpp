@@ -28,6 +28,11 @@
 
 
 #include "UBPreferencesController.h"
+#include <QMessageBox>
+#include <QSettings>
+#include <QBoxLayout>
+#include <QComboBox>
+#include <QGroupBox>
 #include <QTabWidget>
 #include <QTextEdit>
 #include <QPlainTextEdit>
@@ -193,6 +198,26 @@ void UBPreferencesController::wire()
         tw->setTabText(tw->indexOf(mPreferencesUI->aboutTab), QString::fromUtf8("אודות iBoard"));
 
         mPreferencesUI->softwareUpdateGroupBox->hide();
+
+        // language selector (Hebrew / English) - applied on next start
+        if (QBoxLayout* dl = qobject_cast<QBoxLayout*>(mPreferencesUI->displayTab->layout())) {
+            QGroupBox* langBox = new QGroupBox(QString::fromUtf8("שפה / Language"), mPreferencesUI->displayTab);
+            QHBoxLayout* hl = new QHBoxLayout(langBox);
+            QComboBox* combo = new QComboBox(langBox);
+            combo->addItem(QString::fromUtf8("עברית"), "he");
+            combo->addItem("English", "en");
+            QSettings iboardSettings("Mirotech", "iBoard");
+            combo->setCurrentIndex(iboardSettings.value("lang", "he").toString() == "en" ? 1 : 0);
+            hl->addWidget(combo);
+            hl->addStretch();
+            dl->insertWidget(0, langBox);
+            connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), langBox, [combo, langBox](int) {
+                QSettings s("Mirotech", "iBoard");
+                s.setValue("lang", combo->currentData().toString());
+                QMessageBox::information(langBox, "iBoard",
+                    QString::fromUtf8("השפה תשתנה בהפעלה הבאה של iBoard.\nThe language will change the next time iBoard starts."));
+            });
+        }
     }
 
     connect(mPreferencesUI->closeButton, SIGNAL(released()), this, SLOT(close()));
