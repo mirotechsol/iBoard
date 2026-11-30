@@ -28,6 +28,7 @@
 
 
 #include "UBPreferencesController.h"
+#include <QGridLayout>
 #include <QMessageBox>
 #include <QSettings>
 #include <QBoxLayout>
@@ -200,10 +201,9 @@ void UBPreferencesController::wire()
         mPreferencesUI->softwareUpdateGroupBox->hide();
 
         // language selector (Hebrew / English) - applied on next start
-        QBoxLayout* dl = mPreferencesUI->scrollArea->widget() ? qobject_cast<QBoxLayout*>(mPreferencesUI->scrollArea->widget()->layout()) : nullptr;
-        if (!dl) dl = qobject_cast<QBoxLayout*>(mPreferencesUI->displayTab->layout());
-        if (dl) {
-            QGroupBox* langBox = new QGroupBox(QString::fromUtf8("שפה / Language"), mPreferencesUI->displayTab);
+        QWidget* displayContents = mPreferencesUI->scrollArea->widget() ? mPreferencesUI->scrollArea->widget() : mPreferencesUI->displayTab;
+        if (QLayout* dl = displayContents->layout()) {
+            QGroupBox* langBox = new QGroupBox(QString::fromUtf8("שפה / Language"), displayContents);
             QHBoxLayout* hl = new QHBoxLayout(langBox);
             QComboBox* combo = new QComboBox(langBox);
             combo->addItem(QString::fromUtf8("עברית"), "he");
@@ -212,7 +212,12 @@ void UBPreferencesController::wire()
             combo->setCurrentIndex(iboardSettings.value("lang", "he").toString() == "en" ? 1 : 0);
             hl->addWidget(combo);
             hl->addStretch();
-            dl->insertWidget(0, langBox);
+            if (QGridLayout* g = qobject_cast<QGridLayout*>(dl))
+                g->addWidget(langBox, g->rowCount(), 0, 1, qMax(1, g->columnCount()));
+            else if (QBoxLayout* b = qobject_cast<QBoxLayout*>(dl))
+                b->insertWidget(0, langBox);
+            else
+                dl->addWidget(langBox);
             connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), langBox, [combo, langBox](int) {
                 QSettings s("Mirotech", "iBoard");
                 s.setValue("lang", combo->currentData().toString());
