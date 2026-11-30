@@ -28,6 +28,8 @@
 
 
 #include "UBDesktopAnnotationController.h"
+#include <QScreen>
+#include <QGuiApplication>
 
 #include "frameworks/UBPlatformUtils.h"
 
@@ -324,10 +326,17 @@ void UBDesktopAnnotationController::showWindow()
     {
         QRect desktopRect = UBApplication::displayManager->screenGeometry(ScreenRole::Desktop);
 
-        mDesktopPalette->move(5, desktopRect.top() + 150);
+        // iBoard: place the desktop tools palette at the bottom-left, just above the taskbar
+        mDesktopPalette->maximizeMe();
+        mDesktopPalette->adjustSize();
+        QScreen* scr = QGuiApplication::screenAt(desktopRect.center());
+        QRect avail = scr ? scr->availableGeometry() : desktopRect;
+        int y = avail.bottom() - mDesktopPalette->height() - 10;
+        if (y < avail.top() + 30)
+            y = avail.top() + 30;
+        mDesktopPalette->move(avail.left() + 5, y);
 
         mWindowPositionInitialized = true;
-        mDesktopPalette->maximizeMe();
     }
 
     updateBackground();

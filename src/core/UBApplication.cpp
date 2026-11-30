@@ -502,6 +502,11 @@ void UBApplication::toolBarPositionChanged(QVariant topOrBottom)
     mainWindow->addToolBar(area, mainWindow->webToolBar);
     mainWindow->addToolBar(area, mainWindow->documentToolBar);
 
+    // iBoard: keep the main toolbars left-to-right also in Hebrew (iBoard menu button on the right end, tools from the left)
+    mainWindow->boardToolBar->setLayoutDirection(Qt::LeftToRight);
+    mainWindow->webToolBar->setLayoutDirection(Qt::LeftToRight);
+    mainWindow->documentToolBar->setLayoutDirection(Qt::LeftToRight);
+
     webController->showTabAtTop(topOrBottom.toBool());
 
 }

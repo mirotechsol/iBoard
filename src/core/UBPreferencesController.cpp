@@ -200,7 +200,9 @@ void UBPreferencesController::wire()
         mPreferencesUI->softwareUpdateGroupBox->hide();
 
         // language selector (Hebrew / English) - applied on next start
-        if (QBoxLayout* dl = qobject_cast<QBoxLayout*>(mPreferencesUI->displayTab->layout())) {
+        QBoxLayout* dl = mPreferencesUI->scrollArea->widget() ? qobject_cast<QBoxLayout*>(mPreferencesUI->scrollArea->widget()->layout()) : nullptr;
+        if (!dl) dl = qobject_cast<QBoxLayout*>(mPreferencesUI->displayTab->layout());
+        if (dl) {
             QGroupBox* langBox = new QGroupBox(QString::fromUtf8("שפה / Language"), mPreferencesUI->displayTab);
             QHBoxLayout* hl = new QHBoxLayout(langBox);
             QComboBox* combo = new QComboBox(langBox);
