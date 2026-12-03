@@ -1953,6 +1953,14 @@ Do you want to continue?</source>
       <source>Transform as Tool </source>
       <translation>הפוך לכלי</translation>
     </message>
+    <message>
+      <source>Fill the board</source>
+      <translation>מסך מלא בלוח</translation>
+    </message>
+    <message>
+      <source>Restore size</source>
+      <translation>חזרה לגודל הקודם</translation>
+    </message>
   </context>
   <context>
     <name>UBImportCFF</name>

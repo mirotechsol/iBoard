@@ -4,6 +4,8 @@
         <file>images/iboard-about.png</file>
         <file>images/bigOpenBoard.png</file>
         <file>images/close.svg</file>
+        <file>images/maximizeWidget.svg</file>
+        <file>images/restoreWidget.svg</file>
         <file>images/increase.svg</file>
         <file>images/decrease.svg</file>
         <file>images/resize.svg</file>

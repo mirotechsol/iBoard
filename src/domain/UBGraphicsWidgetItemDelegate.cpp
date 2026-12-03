@@ -43,6 +43,8 @@
 #include "domain/UBGraphicsWidgetItem.h"
 #include "domain/UBGraphicsDelegateFrame.h"
 
+#include "core/UBSettings.h"
+
 #include "core/memcheck.h"
 
 UBGraphicsWidgetItemDelegate::UBGraphicsWidgetItemDelegate(UBGraphicsWidgetItem* pDelegated, int widgetType)
@@ -50,6 +52,9 @@ UBGraphicsWidgetItemDelegate::UBGraphicsWidgetItemDelegate(UBGraphicsWidgetItem*
                              | GF_RESPECT_RATIO | GF_SHOW_CONTENT_SOURCE)
     , freezeAction(nullptr)
     , setAsToolAction(nullptr)
+    , mMaximizeButton(nullptr)
+    , mMaximized(false)
+    , mSavedLocked(false)
 {
     mWidgetType = widgetType;
 }
@@ -136,4 +141,78 @@ void UBGraphicsWidgetItemDelegate::remove(bool canundo)
 void UBGraphicsWidgetItemDelegate::gotoContentSource()
 {
     delegated()->inspectPage();
+}
+
+
+// ---------------------------------------------------------------------------
+// iBoard: "full board" button - the widget fills the visible board area
+// (inside the toolbars) and is locked until it is restored.
+
+void UBGraphicsWidgetItemDelegate::buildButtons()
+{
+    UBGraphicsItemDelegate::buildButtons();
+
+    if (!mMaximizeButton && frame())
+    {
+        mMaximizeButton = new DelegateButton(mMaximized ? ":/images/restoreWidget.svg" : ":/images/maximizeWidget.svg",
+                                             mDelegated, frame(), Qt::TopLeftSection);
+        mMaximizeButton->setToolTip(mMaximized ? tr("Restore size") : tr("Fill the board"));
+        connect(mMaximizeButton, SIGNAL(clicked()), this, SLOT(toggleMaximize()));
+        mButtons << mMaximizeButton;
+    }
+}
+
+void UBGraphicsWidgetItemDelegate::freeButtons()
+{
+    // the button is a child of the frame and is deleted with it
+    mMaximizeButton = nullptr;
+    UBGraphicsItemDelegate::freeButtons();
+}
+
+void UBGraphicsWidgetItemDelegate::toggleMaximize()
+{
+    UBGraphicsWidgetItem* item = delegated();
+    UBBoardView* view = UBApplication::boardController ? UBApplication::boardController->controlView() : nullptr;
+
+    if (!item || !view)
+        return;
+
+    if (!mMaximized)
+    {
+        mSavedPos = item->pos();
+        mSavedTransform = item->transform();
+        mSavedSize = item->size();
+        mSavedLocked = isLocked();
+
+        // keep room for the selection frame and its buttons
+        const int margin = UBSettings::objectFrameWidth + 8;
+        QRect viewRect = view->viewport()->rect().adjusted(margin, margin, -margin, -margin);
+        QRectF sceneRect = view->mapToScene(viewRect).boundingRect();
+
+        if (sceneRect.width() < 50 || sceneRect.height() < 50)
+            return;
+
+        item->setTransform(QTransform());
+        item->setPos(sceneRect.topLeft());
+        item->resize(sceneRect.size());
+        setLocked(true);
+        mMaximized = true;
+    }
+    else
+    {
+        item->resize(mSavedSize);
+        item->setTransform(mSavedTransform);
+        item->setPos(mSavedPos);
+        setLocked(mSavedLocked);
+        mMaximized = false;
+    }
+
+    if (mMaximizeButton)
+    {
+        mMaximizeButton->setFileName(mMaximized ? ":/images/restoreWidget.svg" : ":/images/maximizeWidget.svg");
+        mMaximizeButton->setToolTip(mMaximized ? tr("Restore size") : tr("Fill the board"));
+    }
+
+    updateMenuActionState();
+    positionHandles();
 }

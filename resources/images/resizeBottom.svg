@@ -54,7 +54,7 @@
      gridtolerance="10.0"
      objecttolerance="10.0"
      borderopacity="1.0"
-     bordercolor="#666666"
+     bordercolor="#2F7DBF"
      pagecolor="#ffffff"
      id="base"
      showgrid="false"
@@ -75,20 +75,20 @@
        x2="7.8634558"
        y2="17.321068"
        id="line8"
-       style="stroke:#808080;stroke-width:1.5;stroke-linecap:round" />
+       style="stroke:#4FA3E0;stroke-width:1.5;stroke-linecap:round" />
     <line
        x1="24.126915"
        y1="13.78553"
        x2="11.398992"
        y2="13.78553"
        id="line10"
-       style="stroke:#808080;stroke-width:1.5;stroke-linecap:round" />
+       style="stroke:#4FA3E0;stroke-width:1.5;stroke-linecap:round" />
     <line
        x1="20.591381"
        y1="10.25"
        x2="14.934524"
        y2="10.25"
        id="line12"
-       style="stroke:#808080;stroke-width:1.5;stroke-linecap:round" />
+       style="stroke:#4FA3E0;stroke-width:1.5;stroke-linecap:round" />
   </g>
 </svg>

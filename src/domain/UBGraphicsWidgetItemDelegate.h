@@ -50,6 +50,8 @@ class UBGraphicsWidgetItemDelegate : public UBGraphicsItemDelegate
         virtual void decorateMenu(QMenu* menu) override;
         virtual void updateMenuActionState() override;
         virtual void remove(bool canundo) override;
+        virtual void buildButtons() override;
+        virtual void freeButtons() override;
 
     protected slots:
         virtual void gotoContentSource() override;
@@ -57,6 +59,7 @@ class UBGraphicsWidgetItemDelegate : public UBGraphicsItemDelegate
 private slots:
         void freeze(bool frozeon);
         void pin();
+        void toggleMaximize(); // iBoard: fill the board area / restore
 
     private:
         int mWidgetType;
@@ -65,6 +68,14 @@ private slots:
 
         QAction* freezeAction;
         QAction* setAsToolAction;
+
+        // iBoard: full-board mode
+        DelegateButton* mMaximizeButton;
+        bool mMaximized;
+        QPointF mSavedPos;
+        QTransform mSavedTransform;
+        QSizeF mSavedSize;
+        bool mSavedLocked;
 
 };
 
